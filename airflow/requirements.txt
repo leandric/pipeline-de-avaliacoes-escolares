@@ -1,0 +1,4 @@
+# Pacotes usados pelas DAGs, sempre com a versão fixada.
+# Depois de alterar este arquivo: make rebuild
+pandas==3.1.0
+requests==2.34.2

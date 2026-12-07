@@ -1,0 +1,6 @@
+.env
+# Chaves privadas do servidor
+keys/
+# Os arquivos de dados não vão para o Git
+data/*
+!data/.gitkeep

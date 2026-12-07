@@ -1,0 +1,39 @@
+# PostgreSQL para desenvolvimento local. Não usar em produção.
+name: pipeline-avaliacoes-banco
+
+services:
+  banco:
+    # A imagem já leva a estrutura e os dados do banco "escola"
+    build: .
+    image: pipeline-avaliacoes-banco:local
+    environment:
+      POSTGRES_USER: ${BANCO_USER:-avaliacoes}
+      POSTGRES_PASSWORD: ${BANCO_PASSWORD:-avaliacoes123}
+      POSTGRES_DB: ${BANCO_NOME:-avaliacoes}
+    ports:
+      # Acessível apenas pela própria máquina
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dados_escola:/var/lib/postgresql/data
+    healthcheck:
+      # Via TCP só responde depois que a carga inicial termina
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d escola']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      compartilhada:
+        # Nome usado pelos outros contêineres para acessar o banco
+        aliases:
+          - banco-avaliacoes
+    restart: unless-stopped
+
+volumes:
+  dados_escola:
+
+networks:
+  # Rede compartilhada com o Airflow e o SFTP (criada pelo Makefile)
+  compartilhada:
+    external: true
+    name: pipeline-avaliacoes-net

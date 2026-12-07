@@ -1,0 +1,8 @@
+# Bibliotecas dos scripts Python do projeto, instaladas pelo `make init` no .venv da raiz.
+# As bibliotecas da imagem do Airflow entram à parte, copiadas da própria imagem.
+-r airflow/requirements.txt
+-r banco/requirements.txt
+-r gerador_de_avaliações/requirements.txt
+
+# Notebooks (notebooks/)
+ipykernel==7.4.0
